@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-import orjson
+import json
 
 
 def _parse_dt(value: Any) -> datetime:
@@ -18,7 +18,7 @@ def _parse_dt_opt(value: Any) -> datetime | None:
 def _parse_automation_access(value: Any) -> dict[str, Any]:
     if isinstance(value, str):
         try:
-            parsed = orjson.loads(value)
+            parsed = json.loads(value)
         except ValueError:
             return {}
         value = parsed if isinstance(parsed, dict) else {}
@@ -29,7 +29,7 @@ def _parse_automation_access(value: Any) -> dict[str, Any]:
     for key, grant in value.items():
         if isinstance(grant, str):
             try:
-                grant = orjson.loads(grant)
+                grant = json.loads(grant)
             except ValueError:
                 continue
         if isinstance(grant, dict):

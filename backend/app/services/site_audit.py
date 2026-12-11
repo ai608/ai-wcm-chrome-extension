@@ -7,7 +7,7 @@ from typing import Any
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import httpx
-import orjson
+import json
 from selectolax.lexbor import LexborHTMLParser
 
 from app.core.config import settings
@@ -361,8 +361,8 @@ def _schema(doc: LexborHTMLParser) -> dict[str, Any]:
         body = node.text()
         raw.append(body[:10_000])
         try:
-            data = orjson.loads(body)
-        except orjson.JSONDecodeError:
+            data = json.loads(body)
+        except json.JSONDecodeError:
             errors += 1
             continue
         entries = data if isinstance(data, list) else [data]
@@ -404,8 +404,8 @@ def _local_business(doc: LexborHTMLParser) -> dict[str, str]:
     """Name, address and phone from the page's LocalBusiness structured data or microdata."""
     for node in doc.css('script[type="application/ld+json"]')[:20]:
         try:
-            data = orjson.loads(node.text())
-        except orjson.JSONDecodeError:
+            data = json.loads(node.text())
+        except json.JSONDecodeError:
             continue
         for entry in data if isinstance(data, list) else [data]:
             graph = entry.get("@graph") if isinstance(entry, dict) else None
@@ -514,8 +514,8 @@ def _ld_items(htmls: list[str]) -> list[Any]:
         doc = LexborHTMLParser(html)
         for node in doc.css('script[type="application/ld+json"]')[:20]:
             try:
-                out.append(orjson.loads(node.text()))
-            except orjson.JSONDecodeError:
+                out.append(json.loads(node.text()))
+            except json.JSONDecodeError:
                 continue
     return out
 

@@ -8,7 +8,7 @@ from a service page, and to find trust pages by what they are called, not where 
 import re
 from urllib.parse import urlsplit
 
-import orjson
+import json
 from selectolax.lexbor import LexborHTMLParser
 
 from app.services import page_patterns
@@ -107,8 +107,8 @@ def _ld_types(html: str) -> set[str]:
     out: set[str] = set()
     for node in LexborHTMLParser(html).css('script[type="application/ld+json"]')[:20]:
         try:
-            data = orjson.loads(node.text())
-        except orjson.JSONDecodeError:
+            data = json.loads(node.text())
+        except json.JSONDecodeError:
             continue
         items = data if isinstance(data, list) else [data]
         for item in items:

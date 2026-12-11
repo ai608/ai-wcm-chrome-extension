@@ -4,7 +4,7 @@ from collections.abc import Callable
 from typing import Any
 from urllib.parse import urljoin, urlsplit
 
-import orjson
+import json
 from selectolax.lexbor import LexborHTMLParser
 
 from app.services import page_patterns, site_crawl
@@ -308,8 +308,8 @@ def _jsonld(doc: LexborHTMLParser) -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = []
     for node in doc.css('script[type="application/ld+json"]')[:20]:
         try:
-            data = orjson.loads(node.text())
-        except orjson.JSONDecodeError:
+            data = json.loads(node.text())
+        except json.JSONDecodeError:
             continue
         for entry in data if isinstance(data, list) else [data]:
             graph = entry.get("@graph") if isinstance(entry, dict) else None

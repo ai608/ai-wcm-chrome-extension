@@ -3,7 +3,7 @@ from typing import Any
 
 import httpx
 import jwt
-import orjson
+import json
 from fastapi import APIRouter, Depends, Request, Response
 
 from app.core.config import settings
@@ -63,7 +63,7 @@ def _auth_response(tokens: dict[str, Any], profile: UserProfile) -> AuthResponse
 
 def _tokens(response: httpx.Response) -> dict[str, Any]:
     try:
-        payload = orjson.loads(response.content)
+        payload = json.loads(response.content)
     except ValueError as exc:
         raise AppError(
             502, "upstream_error", "Invalid Supabase token response"

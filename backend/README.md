@@ -18,7 +18,7 @@ Use the Supabase transaction pooler on port 6543 for `DATABASE_URL`. Configure p
 
 App data stays in the separate `extension` schema. Applied filenames are recorded in `extension.schema_migrations`; concurrent instances serialize migration runs with a Postgres advisory lock. Roll back application code without dropping the schema or its data. Database changes need a new forward migration.
 
-`orjson` handles provider JSON and non-model API responses. Auth responses with Pydantic models use FastAPI's built-in serializer.
+Stdlib `json` handles provider JSON and non-model API responses. Auth responses with Pydantic models use FastAPI's built-in serializer.
 
 Set the same `EXTENSION_HANDOFF_SECRET` in this backend and the AI Lead Pipeline backend. Add the installed extension ID to `EXTENSION_ALLOWED_IDS` in both. O1 runs on port 8000 and the O1 frontend runs on port 5173 locally. Point `WXT_API_BASE_URL` at this server on port 8001, set `WXT_O1_WEB_URL` to the O1 frontend, and set `WXT_API_MOCK=false`.
 
